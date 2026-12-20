@@ -1,0 +1,8 @@
+# Dependensi Vercel Python Function (salinan backend/requirements.txt).
+# Harus opencv-python-headless (bukan opencv-python) agar jalan di Linux tanpa libGL.
+# uvicorn tidak diperlukan di serverless; Vercel menjalankan app ASGI langsung.
+fastapi
+python-multipart
+numpy
+opencv-python-headless
+scikit-image

@@ -1,4 +1,6 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+// Prioritas: NEXT_PUBLIC_API_URL (jika diset) > produksi/Vercel: "" (path relatif /api/...) > dev lokal: backend FastAPI.
+export const API_URL: string =
+  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "production" ? "" : "http://127.0.0.1:8000");
 
 export interface Metadata {
   filename: string;
@@ -34,7 +36,7 @@ async function request<T>(path: string, body: FormData): Promise<T> {
   try {
     res = await fetch(`${API_URL}${path}`, { method: "POST", body });
   } catch {
-    throw new Error(`Tidak dapat terhubung ke backend (${API_URL}). Pastikan server FastAPI berjalan.`);
+    throw new Error(`Tidak dapat terhubung ke backend (${API_URL || "/api"}). Pastikan server API berjalan.`);
   }
   if (!res.ok) {
     let detail = `Permintaan gagal (${res.status})`;
