@@ -1,6 +1,7 @@
 """API Peningkatan Kualitas Citra - UTS Pengolahan Citra, Universitas Mercu Buana."""
 import base64
 import json
+import os
 
 import cv2
 import numpy as np
@@ -11,9 +12,13 @@ from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 from processors import FREQUENCY_METHODS, run_method
 
 app = FastAPI(title="Image Enhancement API")
+
+# ALLOWED_ORIGINS: daftar origin dipisah koma, mis. "https://app.vercel.app,http://localhost:3000".
+# Bila tidak diset, semua origin diizinkan (["*"]).
+_origins = [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=_origins or ["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

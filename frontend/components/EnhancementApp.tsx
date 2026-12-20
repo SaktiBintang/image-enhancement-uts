@@ -106,10 +106,8 @@ export default function EnhancementApp() {
       </div>
 
       <aside className={`no-print bg-umb-800 px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-screen lg:overflow-y-auto ${menuOpen ? "block" : "hidden"}`}>
-        <div className="mb-6 px-2">
-          <p className="text-[11px] uppercase tracking-widest text-umb-200">Universitas Mercu Buana</p>
-          <h1 className="mt-1 text-lg font-semibold leading-tight text-white">Image Enhancement</h1>
-          <p className="text-xs text-umb-200">Pengolahan Citra · UTS</p>
+        <div className="mb-6 px-2.5">
+          <h1 className="text-lg font-semibold leading-tight text-white">Image Enhancement</h1>
         </div>
         <Sidebar selected={methodId} onSelect={selectMethod} />
       </aside>
